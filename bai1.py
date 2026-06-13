@@ -1,0 +1,29 @@
+# (1) Phân tích lỗi
+
+# String là immutable nên strip() và title()
+# trả về chuỗi mới, không làm thay đổi chuỗi gốc.
+
+# Muốn lưu kết quả xử lý phải gán lại:
+# raw_diagnosis = raw_diagnosis.strip().title()
+
+# extend() thêm từng phần tử của iterable vào list.
+# Vì String là iterable nên từng ký tự sẽ được thêm riêng lẻ.
+
+# Để thêm nguyên một chuỗi vào list, dùng append().
+
+# Danh sách chẩn đoán hiện tại của bệnh nhân Nguyễn Văn A
+patient_diagnoses = ["Sốt Xuất Huyết"]
+
+# Hàm chuẩn hóa tên bệnh và thêm vào hồ sơ
+def add_diagnosis(raw_diagnosis, current_list):
+    raw_diagnosis = raw_diagnosis.strip().title()
+    current_list.append(raw_diagnosis)
+    return current_list
+
+# Bác sĩ nhập thêm một chẩn đoán mới bị lỗi định dạng
+new_diagnosis = "  viEm phE QUan  "
+
+# Gọi hàm để xử lý và cập nhật hồ sơ
+updated_diagnoses = add_diagnosis(new_diagnosis, patient_diagnoses)
+
+print("Hồ sơ bệnh án (Các chẩn đoán):", updated_diagnoses)
